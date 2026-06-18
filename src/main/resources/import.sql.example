@@ -1,0 +1,32 @@
+-- ──────────────────────────────────────────────────────────────
+-- Dados iniciais carregados automaticamente pelo Hibernate
+-- quando database.generation = drop-and-create.
+--
+-- A ordem importa: primeiro usuarios (para autenticacao),
+-- depois habits, depois logs (pois dependem de habits).
+-- ──────────────────────────────────────────────────────────────
+
+-- ─── Usuarios para autenticacao basica (JPA) ───
+-- Senha em texto plano (PasswordType.CLEAR) para aprendizado.
+-- Copie este arquivo para import.sql e substitua as senhas.
+INSERT INTO app_user (username, password, role)
+VALUES ('admin', '<ADMIN_PASSWORD>', 'admin'),
+       ('user',  '<USER_PASSWORD>',  'user');
+
+-- ─── Habitos iniciais ───
+INSERT INTO habits (id, name, description, frequency, active, created_at, updated_at)
+VALUES (1, 'Beber 2L de agua',   'Manter-se hidratado ao longo do dia',               'DIARIO',  true, NOW(), NOW()),
+       (2, 'Correr 5km',         'Exercicio semanal de corrida',                       'SEMANAL', true, NOW(), NOW()),
+       (3, 'Ler um livro',       'Leitura mensal para desenvolvimento pessoal',        'MENSAL',  true, NOW(), NOW()),
+       (4, 'Meditar 10min',      'Pratica diaria de meditacao mindfulness',             'DIARIO',  true, NOW(), NOW());
+
+-- ─── Logs de conclusao ───
+INSERT INTO habit_logs (id, habit_id, completed_date, note, created_at)
+VALUES (1, 1, CURRENT_DATE, 'Bebi 2L certinho hoje', NOW()),
+       (2, 1, CURRENT_DATE - 1, NULL, NOW()),
+       (3, 2, CURRENT_DATE - 2, 'Corri 5km no parque', NOW());
+
+-- ─── Reseta as sequencias apos inserts manuais ───
+SELECT setval('habits_id_seq',      (SELECT MAX(id) FROM habits));
+SELECT setval('habit_logs_id_seq',  (SELECT MAX(id) FROM habit_logs));
+SELECT setval('app_user_id_seq',    (SELECT MAX(id) FROM app_user));
