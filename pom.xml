@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- ─── Heranca do parent do Quarkus ───
+         Fornece gerenciamento de versoes para todas as dependencias
+         quarkus. Nao preciso declarar versoes manualmente. -->
+    <parent>
+        <groupId>io.quarkus.platform</groupId>
+        <artifactId>quarkus-bom</artifactId>
+        <version>3.17.7</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.taskmanager</groupId>
+    <artifactId>task-manager</artifactId>
+    <version>1.0.0</version>
+    <name>Task Manager - Gerenciador de Habitos</name>
+
+    <properties>
+        <maven.compiler.source>21</maven.compiler.source>
+        <maven.compiler.target>21</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <dependencies>
+        <!-- ─── REST + JSON (Quarkus REST / ex-RESTEasy Reactive) ───
+             Dependencia principal: fornece @Path, @GET, @POST, etc.
+             E o coracao do guia que estudamos. -->
+        <dependency>
+            <groupId>io.quarkus</groupId>
+            <artifactId>quarkus-rest-jackson</artifactId>
+        </dependency>
+
+        <!-- ─── Hibernate ORM com Panache ───
+             Usaremos o padrao Repository (PanacheRepository),
+             NAO Active Record (PanacheEntity).
+             Isso mantem as entidades enxutas (Clean Code / SOLID). -->
+        <dependency>
+            <groupId>io.quarkus</groupId>
+            <artifactId>quarkus-hibernate-orm-panache</artifactId>
+        </dependency>
+
+        <!-- ─── Driver JDBC para PostgreSQL ─── -->
+        <dependency>
+            <groupId>io.quarkus</groupId>
+            <artifactId>quarkus-jdbc-postgresql</artifactId>
+        </dependency>
+
+        <!-- ─── Bean Validation ───
+             @NotBlank, @Size, @NotNull nos DTOs.
+             O Quarkus REST valida automaticamente e retorna 400. -->
+        <dependency>
+            <groupId>io.quarkus</groupId>
+            <artifactId>quarkus-hibernate-validator</artifactId>
+        </dependency>
+
+        <!-- ─── Seguranca via JPA ───
+             Permite usar @UserDefinition, @Username, @Password, @Roles
+             em uma entidade JPA para autenticacao basica.
+             Os usuarios ficam no banco, nao em properties. -->
+        <dependency>
+            <groupId>io.quarkus</groupId>
+            <artifactId>quarkus-security-jpa</artifactId>
+        </dependency>
+
+        <!-- ─── CDI ───
+             @Inject, @ApplicationScoped, etc.
+             Ja vem transitivo, mas explícito para aprendizado. -->
+        <dependency>
+            <groupId>io.quarkus</groupId>
+            <artifactId>quarkus-arc</artifactId>
+        </dependency>
+
+        <!-- ═══════════ TESTES ═══════════ -->
+        <dependency>
+            <groupId>io.quarkus</groupId>
+            <artifactId>quarkus-junit5</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>io.rest-assured</groupId>
+            <artifactId>rest-assured</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+
+        <!-- ─── AssertJ ───
+             Asserts fluentes para os testes. Opcional mas legivel.
+             Nao esta no BOM do Quarkus, versao explicita necessaria. -->
+        <dependency>
+            <groupId>org.assertj</groupId>
+            <artifactId>assertj-core</artifactId>
+            <version>3.27.3</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>io.quarkus.platform</groupId>
+                <artifactId>quarkus-maven-plugin</artifactId>
+                <version>3.17.7</version>
+                <extensions>true</extensions>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>build</goal>
+                            <goal>generate-code</goal>
+                            <goal>generate-code-tests</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <!-- ─── Compilador com -parameters ───
+                     ESSENCIAL: sem isso, o @RestPath nao consegue
+                     inferir o nome dos parametros automaticamente.
+                     Conforme alerta do guia na secao "Accessing request parameters". -->
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+                <configuration>
+                    <parameters>true</parameters>
+                    <source>21</source>
+                    <target>21</target>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
