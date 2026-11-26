@@ -207,3 +207,16 @@ task-manager/
         ├── HabitResourceTest.java
         └── LogResourceTest.java
 ```
+
+## Padrão de documentação e configuração
+
+Este repositório existe para praticar o desenvolvimento de uma aplicação de gerenciamento de tarefas. O README acima apresenta o escopo, a arquitetura e as tecnologias específicas do projeto; esta seção padroniza o ponto de entrada para quem deseja reproduzi-lo localmente.
+
+### Clonar e configurar
+
+~~~powershell
+git clone https://github.com/Ivictors/task-manager.git
+cd task-manager
+~~~
+
+Consulte os pré-requisitos e comandos de execução descritos neste README antes de iniciar. Use variáveis de ambiente, arquivos locais ignorados pelo Git e serviços de desenvolvimento para credenciais; não substitua placeholders por segredos no README e não versione chaves, tokens ou senhas.
